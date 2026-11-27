@@ -1,0 +1,258 @@
+{
+  "games": [
+    {
+      "title": "Elden Ring",
+      "developer": "FromSoftware",
+      "genre": "Action RPG",
+      "platform": "PC",
+      "releaseYear": 2022,
+      "estimatedHours": 60,
+      "description": "Nyílt világú fantasy akció-szerepjáték a Lands Between birodalmában, kihívást jelentő főellenségekkel."
+    },
+    {
+      "title": "The Witcher 3: Wild Hunt",
+      "developer": "CD Projekt Red",
+      "genre": "RPG",
+      "platform": "PC",
+      "releaseYear": 2015,
+      "estimatedHours": 55,
+      "description": "Történetközpontú nyílt világú szerepjáték Ríviai Geralt szörnyvadász főszereplésével."
+    },
+    {
+      "title": "Baldur's Gate 3",
+      "developer": "Larian Studios",
+      "genre": "CRPG",
+      "platform": "PC",
+      "releaseYear": 2023,
+      "estimatedHours": 80,
+      "description": "Dungeons & Dragons alapú, körökre osztott szerepjáték hatalmas döntési szabadsággal."
+    },
+    {
+      "title": "Hollow Knight",
+      "developer": "Team Cherry",
+      "genre": "Metroidvania",
+      "platform": "Nintendo Switch",
+      "releaseYear": 2017,
+      "estimatedHours": 30,
+      "description": "Kézzel rajzolt, atmoszférikus 2D akció-kalandjáték Hallownest romos királyságában."
+    },
+    {
+      "title": "Cyberpunk 2077",
+      "developer": "CD Projekt Red",
+      "genre": "Action RPG",
+      "platform": "PS5",
+      "releaseYear": 2020,
+      "estimatedHours": 40,
+      "description": "Futurisztikus nyílt világú akció-szerepjáték a neonfényes Night City metropoliszában."
+    },
+    {
+      "title": "Hades",
+      "developer": "Supergiant Games",
+      "genre": "Roguelike",
+      "platform": "PC",
+      "releaseYear": 2020,
+      "estimatedHours": 25,
+      "description": "Gyors tempójú görög mitológiai roguelike akciójáték az alvilágból való szökésről."
+    },
+    {
+      "title": "Red Dead Redemption 2",
+      "developer": "Rockstar Games",
+      "genre": "Action-Adventure",
+      "platform": "PS5",
+      "releaseYear": 2018,
+      "estimatedHours": 50,
+      "description": "Epikus vadnyugati történet Arthur Morganről és a Van der Linde banda alkonyáról."
+    },
+    {
+      "title": "God of War Ragnarok",
+      "developer": "Santa Monica Studio",
+      "genre": "Action-Adventure",
+      "platform": "PS5",
+      "releaseYear": 2022,
+      "estimatedHours": 35,
+      "description": "Skandináv mitológiai akció-kaland, Kratos és Atreus utazása a kilenc birodalmon át."
+    },
+    {
+      "title": "Celeste",
+      "developer": "Maddy Makes Games",
+      "genre": "Platformer",
+      "platform": "Nintendo Switch",
+      "releaseYear": 2018,
+      "estimatedHours": 10,
+      "description": "Precíziós 2D platformer Madeline hegymászásáról és belső küzdelméről."
+    },
+    {
+      "title": "The Legend of Zelda: Breath of the Wild",
+      "developer": "Nintendo EPD",
+      "genre": "Action-Adventure",
+      "platform": "Nintendo Switch",
+      "releaseYear": 2017,
+      "estimatedHours": 50,
+      "description": "Forradalmi nyílt világú felfedezős kaland Hyrule királyságában."
+    },
+    {
+      "title": "Dark Souls III",
+      "developer": "FromSoftware",
+      "genre": "Action RPG",
+      "platform": "PC",
+      "releaseYear": 2016,
+      "estimatedHours": 35,
+      "description": "Sötét fantasy akció-szerepjáték a hamvadó Lothric királyságban."
+    },
+    {
+      "title": "Stardew Valley",
+      "developer": "ConcernedApe",
+      "genre": "Simulation",
+      "platform": "PC",
+      "releaseYear": 2016,
+      "estimatedHours": 60,
+      "description": "Hangulatos vidéki farm- és életszimulátor gazdálkodással, bányászattal és falusi közösséggel."
+    }
+  ],
+  "playthroughs": [
+    {
+      "gameTitle": "Elden Ring",
+      "gamePlatform": "PC",
+      "ownerUsername": "player1",
+      "runTitle": "First Blind Dexterity Run",
+      "status": "PLAYING",
+      "difficulty": "Standard",
+      "rating": 9,
+      "notes": "Katana build, cél a főellenségek megidézés nélküli legyőzése.",
+      "startedAt": "2026-10-12",
+      "completedAt": null,
+      "sessions": [
+        {
+          "sessionDate": "2026-10-12",
+          "durationMinutes": 135,
+          "progressionNote": "Limgrave felfedezése, Margit the Fell Omen legyőzése.",
+          "achievementsUnlocked": 2
+        },
+        {
+          "sessionDate": "2026-10-15",
+          "durationMinutes": 180,
+          "progressionNote": "Stormveil Castle végigjárása, Godrick the Grafted legyőzése.",
+          "achievementsUnlocked": 1
+        }
+      ]
+    },
+    {
+      "gameTitle": "The Witcher 3: Wild Hunt",
+      "gamePlatform": "PC",
+      "ownerUsername": "player1",
+      "runTitle": "Death March 100% Completion",
+      "status": "COMPLETED",
+      "difficulty": "Death March",
+      "rating": 10,
+      "notes": "Mindkét DLC és az összes Gwent kártya megszerezve.",
+      "startedAt": "2026-07-01",
+      "completedAt": "2026-08-24",
+      "sessions": [
+        {
+          "sessionDate": "2026-08-20",
+          "durationMinutes": 150,
+          "progressionNote": "Utolsó fő küldetések Skelligében és a végső csata.",
+          "achievementsUnlocked": 3
+        },
+        {
+          "sessionDate": "2026-08-24",
+          "durationMinutes": 95,
+          "progressionNote": "Blood and Wine epilógus és utolsó trófea megszerzése.",
+          "achievementsUnlocked": 2
+        }
+      ]
+    },
+    {
+      "gameTitle": "Baldur's Gate 3",
+      "gamePlatform": "PC",
+      "ownerUsername": "player1",
+      "runTitle": "Honour Mode Paladin Run",
+      "status": "BACKLOG",
+      "difficulty": "Honour Mode",
+      "rating": null,
+      "notes": "Elden Ring befejezése után tervezett egymentéses kihívás.",
+      "startedAt": null,
+      "completedAt": null,
+      "sessions": []
+    },
+    {
+      "gameTitle": "Dark Souls III",
+      "gamePlatform": "PC",
+      "ownerUsername": "player1",
+      "runTitle": "Soul Level 1 Challenge",
+      "status": "DROPPED",
+      "difficulty": "SL1 Self-Imposed",
+      "rating": 8,
+      "notes": "Dancer of the Boreal Valley-nél elakadtam, későbbre halasztva.",
+      "startedAt": "2026-05-10",
+      "completedAt": null,
+      "sessions": [
+        {
+          "sessionDate": "2026-05-10",
+          "durationMinutes": 110,
+          "progressionNote": "Vordt és Abyss Watchers legyőzve SL1-en.",
+          "achievementsUnlocked": 0
+        }
+      ]
+    },
+    {
+      "gameTitle": "Hollow Knight",
+      "gamePlatform": "Nintendo Switch",
+      "ownerUsername": "player2",
+      "runTitle": "112% Pantheon Completion",
+      "status": "PLAYING",
+      "difficulty": "Standard",
+      "rating": 10,
+      "notes": "Már csak a Pantheon of Hallownest van hátra.",
+      "startedAt": "2026-10-05",
+      "completedAt": null,
+      "sessions": [
+        {
+          "sessionDate": "2026-10-05",
+          "durationMinutes": 90,
+          "progressionNote": "Mantis Lords és Soul Master legyőzése.",
+          "achievementsUnlocked": 2
+        },
+        {
+          "sessionDate": "2026-10-18",
+          "durationMinutes": 120,
+          "progressionNote": "Nightmare King Grimm legyőzve!",
+          "achievementsUnlocked": 1
+        }
+      ]
+    },
+    {
+      "gameTitle": "Hades",
+      "gamePlatform": "PC",
+      "ownerUsername": "player2",
+      "runTitle": "True Ending & 16 Heat Clear",
+      "status": "COMPLETED",
+      "difficulty": "16 Heat",
+      "rating": 9,
+      "notes": "Pajzzsal és íjjal is teljesítve a 16 Heat szobor.",
+      "startedAt": "2026-08-02",
+      "completedAt": "2026-09-14",
+      "sessions": [
+        {
+          "sessionDate": "2026-09-14",
+          "durationMinutes": 75,
+          "progressionNote": "16 Heat szökés sikeres Zeus-Poseidon builddel.",
+          "achievementsUnlocked": 2
+        }
+      ]
+    },
+    {
+      "gameTitle": "Cyberpunk 2077",
+      "gamePlatform": "PS5",
+      "ownerUsername": "player2",
+      "runTitle": "Netrunner Stealth Build",
+      "status": "BACKLOG",
+      "difficulty": "Very Hard",
+      "rating": null,
+      "notes": "Phantom Liberty kiegészítővel együtt tervezett végigjátszás.",
+      "startedAt": null,
+      "completedAt": null,
+      "sessions": []
+    }
+  ]
+}
