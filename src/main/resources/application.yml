@@ -1,0 +1,46 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: playthrough-tracker-api
+
+  # Beágyazott H2 adatbázis fájl módban: az adatok újraindítás után is megmaradnak a ./data/ mappában
+  datasource:
+    url: jdbc:h2:file:./data/playthroughdb;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  # HAL (application/hal+json) alapértelmezett hypermedia válaszformátum
+  hateoas:
+    use-hal-as-default-json-media-type: true
+
+  # RFC 9457 Problem Details támogatás bekapcsolása a Spring MVC rétegben is
+  mvc:
+    problemdetails:
+      enabled: true
+
+  # JSON dátum/idő formázás ISO-8601 formátumban
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+# OpenAPI 3 (JSON: /v3/api-docs, YAML: /v3/api-docs.yaml) és Swagger UI (/swagger-ui/index.html)
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: alpha
+    tags-sorter: alpha
+    try-it-out-enabled: true
+  default-produces-media-type: application/hal+json
