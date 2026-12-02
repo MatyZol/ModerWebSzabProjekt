@@ -36,7 +36,7 @@ public class SecurityConfig {
             + "connect-src 'self'; "
             + "frame-ancestors 'none'";
 
-    private static final String API_CSP = "default-src 'self'; frame-ancestors 'none'";
+    private static final String API_CSP = "default-src 'none'; frame-ancestors 'none'";
 
 
     @Bean
