@@ -1,0 +1,19 @@
+meta {
+  name: 03 - 404 Not Found (nem létező játék, RFC 9457)
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/v1/games/9999
+  body: none
+  auth: none
+}
+
+tests {
+  test("404 Not Found és RFC 9457", function() {
+    expect(res.getStatus()).to.equal(404);
+    expect(res.getHeader("content-type")).to.include("application/problem+json");
+    expect(res.getBody().status).to.equal(404);
+  });
+}

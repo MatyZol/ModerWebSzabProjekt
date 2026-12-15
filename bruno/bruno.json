@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "Video Game Playthrough & Session Tracker API",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

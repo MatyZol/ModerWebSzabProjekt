@@ -1,0 +1,40 @@
+meta {
+  name: 04 - PUT Replace Game
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}/api/v1/games/1
+  body: json
+  auth: basic
+}
+
+auth:basic {
+  username: {{player1User}}
+  password: {{player1Pass}}
+}
+
+headers {
+  Content-Type: application/json
+  Accept: application/hal+json
+}
+
+body:json {
+  {
+    "title": "Elden Ring",
+    "developer": "FromSoftware",
+    "genre": "Action RPG",
+    "platform": "PC",
+    "releaseYear": 2022,
+    "estimatedHours": 65,
+    "description": "Nyílt világú fantasy akció-szerepjáték a Lands Between birodalmában (Shadow of the Erdtree DLC-vel frissítve)."
+  }
+}
+
+tests {
+  test("200 OK és frissített estimatedHours", function() {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().estimatedHours).to.equal(65);
+  });
+}

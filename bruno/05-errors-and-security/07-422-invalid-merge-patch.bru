@@ -1,0 +1,34 @@
+meta {
+  name: 07 - 422 Unprocessable Content (kötelező mező null PATCH-ben, RFC 9457)
+  type: http
+  seq: 7
+}
+
+patch {
+  url: {{baseUrl}}/api/v1/playthroughs/1
+  body: json
+  auth: basic
+}
+
+auth:basic {
+  username: {{player1User}}
+  password: {{player1Pass}}
+}
+
+headers {
+  Content-Type: application/merge-patch+json
+}
+
+body:json {
+  {
+    "status": null
+  }
+}
+
+tests {
+  test("422 Unprocessable Content és RFC 9457", function() {
+    expect(res.getStatus()).to.equal(422);
+    expect(res.getHeader("content-type")).to.include("application/problem+json");
+    expect(res.getBody().status).to.equal(422);
+  });
+}

@@ -1,0 +1,37 @@
+meta {
+  name: 01 - GET API Root (HATEOAS belépési pont)
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/v1
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/hal+json
+}
+
+tests {
+  test("Státusz 200 OK és HAL JSON", function() {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getHeader("content-type")).to.include("application/hal+json");
+  });
+
+  test("Szigorú API CSP és Cache-Control jelen van, nincs Set-Cookie (Stateless)", function() {
+    expect(res.getHeader("content-security-policy")).to.equal("default-src 'none'; frame-ancestors 'none'");
+    expect(res.getHeader("cache-control")).to.include("public");
+    expect(res.getHeader("set-cookie")).to.be.undefined;
+  });
+
+  test("HATEOAS IANA + CURIE linkek jelen vannak", function() {
+    const links = res.getBody()._links;
+    expect(links.self.href).to.be.a("string");
+    expect(links.describedBy.href).to.include("/v3/api-docs.yaml");
+    expect(links.search.templated).to.equal(true);
+    expect(links["vg:games"].href).to.include("/api/v1/games");
+    expect(links["vg:playthroughs"].href).to.include("/api/v1/playthroughs");
+  });
+}

@@ -1,0 +1,20 @@
+meta {
+  name: 03 - HEAD Game Item (fejlécek törzs nélkül)
+  type: http
+  seq: 3
+}
+
+head {
+  url: {{baseUrl}}/api/v1/games/1
+  body: none
+  auth: none
+}
+
+tests {
+  test("200 OK, ETag és Cache-Control megvan, a törzs üres", function() {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getHeader("etag")).to.be.a("string");
+    expect(res.getHeader("cache-control")).to.include("public");
+    expect(res.getBody()).to.be.empty;
+  });
+}

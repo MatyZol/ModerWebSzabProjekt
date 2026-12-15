@@ -1,0 +1,43 @@
+meta {
+  name: 02 - POST Create Session (PLAYING végigjátszáshoz -> 201 + Location)
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/v1/playthroughs/1/sessions
+  body: json
+  auth: basic
+}
+
+auth:basic {
+  username: {{player1User}}
+  password: {{player1Pass}}
+}
+
+headers {
+  Content-Type: application/json
+  Accept: application/hal+json
+}
+
+body:json {
+  {
+    "sessionDate": "2026-12-15",
+    "durationMinutes": 95,
+    "progressionNote": "Raya Lucaria Academy felfedezése és Rennala legyőzése.",
+    "achievementsUnlocked": 1
+  }
+}
+
+script:post-response {
+  if (res.getStatus() === 201 && res.getBody().id) {
+    bru.setEnvVar("createdSessionId", res.getBody().id);
+  }
+}
+
+tests {
+  test("201 Created és Location fejléc", function() {
+    expect(res.getStatus()).to.equal(201);
+    expect(res.getHeader("location")).to.include("/api/v1/playthroughs/1/sessions/");
+  });
+}

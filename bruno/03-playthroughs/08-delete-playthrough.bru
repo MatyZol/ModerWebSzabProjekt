@@ -1,0 +1,22 @@
+meta {
+  name: 08 - DELETE Playthrough (204 No Content)
+  type: http
+  seq: 8
+}
+
+delete {
+  url: {{baseUrl}}/api/v1/playthroughs/{{createdPlaythroughId}}
+  body: none
+  auth: basic
+}
+
+auth:basic {
+  username: {{player1User}}
+  password: {{player1Pass}}
+}
+
+tests {
+  test("204 No Content", function() {
+    expect(res.getStatus()).to.equal(204);
+  });
+}

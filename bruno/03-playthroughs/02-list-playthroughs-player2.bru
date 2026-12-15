@@ -1,0 +1,28 @@
+meta {
+  name: 02 - GET Playthroughs (player2 saját listája)
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/v1/playthroughs
+  body: none
+  auth: basic
+}
+
+auth:basic {
+  username: {{player2User}}
+  password: {{player2Pass}}
+}
+
+headers {
+  Accept: application/hal+json
+}
+
+tests {
+  test("200 OK és csak player2 elemei láthatók", function() {
+    expect(res.getStatus()).to.equal(200);
+    const items = res.getBody()._embedded["vg:playthroughs"];
+    expect(items.every(p => p.ownerUsername === "player2")).to.equal(true);
+  });
+}

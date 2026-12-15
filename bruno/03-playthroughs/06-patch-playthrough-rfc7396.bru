@@ -1,0 +1,41 @@
+meta {
+  name: 06 - PATCH Playthrough (RFC 7396 JSON Merge Patch)
+  type: http
+  seq: 6
+}
+
+patch {
+  url: {{baseUrl}}/api/v1/playthroughs/{{createdPlaythroughId}}
+  body: json
+  auth: basic
+}
+
+auth:basic {
+  username: {{player1User}}
+  password: {{player1Pass}}
+}
+
+headers {
+  Content-Type: application/merge-patch+json
+  Accept: application/hal+json
+}
+
+body:json {
+  {
+    "status": "PLAYING",
+    "rating": 9,
+    "notes": null,
+    "startedAt": "2026-12-15"
+  }
+}
+
+tests {
+  test("200 OK: status PLAYING lett (megjelent vg:log-session!), notes törlődött, difficulty megmaradt", function() {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().status).to.equal("PLAYING");
+    expect(res.getBody().rating).to.equal(9);
+    expect(res.getBody().notes).to.equal(null);
+    expect(res.getBody().difficulty).to.equal("Standard");
+    expect(res.getBody()._links["vg:log-session"].href).to.include("/sessions");
+  });
+}

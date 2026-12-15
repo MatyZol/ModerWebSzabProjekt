@@ -1,0 +1,42 @@
+meta {
+  name: 07 - PUT Replace Playthrough
+  type: http
+  seq: 7
+}
+
+put {
+  url: {{baseUrl}}/api/v1/playthroughs/{{createdPlaythroughId}}
+  body: json
+  auth: basic
+}
+
+auth:basic {
+  username: {{player1User}}
+  password: {{player1Pass}}
+}
+
+headers {
+  Content-Type: application/json
+  Accept: application/hal+json
+}
+
+body:json {
+  {
+    "gameId": 9,
+    "runTitle": "Bruno Demo 100% Strawberries",
+    "status": "COMPLETED",
+    "difficulty": "Standard",
+    "rating": 10,
+    "notes": "Teljesen lecserélve PUT kéréssel.",
+    "startedAt": "2026-12-15",
+    "completedAt": "2026-12-15"
+  }
+}
+
+tests {
+  test("200 OK és COMPLETED állapotban eltűnt a vg:log-session link", function() {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody().status).to.equal("COMPLETED");
+    expect(res.getBody()._links["vg:log-session"]).to.be.undefined;
+  });
+}

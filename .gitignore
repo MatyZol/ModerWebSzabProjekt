@@ -33,3 +33,7 @@ target/
 # Local H2 database files (runtime persistence)
 data/
 
+# Personal study notes
+VEDES_JEGYZET.md
+
+

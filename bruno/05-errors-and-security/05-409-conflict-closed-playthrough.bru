@@ -1,0 +1,37 @@
+meta {
+  name: 05 - 409 Conflict (új session lezárt COMPLETED végigjátszásra, RFC 9457)
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/api/v1/playthroughs/2/sessions
+  body: json
+  auth: basic
+}
+
+auth:basic {
+  username: {{player1User}}
+  password: {{player1Pass}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "sessionDate": "2026-12-15",
+    "durationMinutes": 60,
+    "progressionNote": "Lezárt menethez próbálunk sessiont felvenni",
+    "achievementsUnlocked": 0
+  }
+}
+
+tests {
+  test("409 Conflict és RFC 9457", function() {
+    expect(res.getStatus()).to.equal(409);
+    expect(res.getHeader("content-type")).to.include("application/problem+json");
+    expect(res.getBody().status).to.equal(409);
+  });
+}

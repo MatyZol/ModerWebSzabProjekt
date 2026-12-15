@@ -1,0 +1,39 @@
+meta {
+  name: 08 - 400 Bad Request (validációs hiba errors mezővel, RFC 9457)
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/api/v1/games
+  body: json
+  auth: basic
+}
+
+auth:basic {
+  username: {{player1User}}
+  password: {{player1Pass}}
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "title": "",
+    "developer": "",
+    "genre": "RPG",
+    "platform": "PC",
+    "releaseYear": 1800
+  }
+}
+
+tests {
+  test("400 Bad Request, RFC 9457 és mezőnkénti errors objektum", function() {
+    expect(res.getStatus()).to.equal(400);
+    expect(res.getHeader("content-type")).to.include("application/problem+json");
+    expect(res.getBody().errors.title).to.be.a("string");
+    expect(res.getBody().errors.releaseYear).to.be.a("string");
+  });
+}

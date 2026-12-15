@@ -1,0 +1,20 @@
+meta {
+  name: 01 - 401 Unauthorized (hitelesítés nélkül, RFC 9457)
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/v1/playthroughs
+  body: none
+  auth: none
+}
+
+tests {
+  test("401 Unauthorized, application/problem+json és WWW-Authenticate", function() {
+    expect(res.getStatus()).to.equal(401);
+    expect(res.getHeader("content-type")).to.include("application/problem+json");
+    expect(res.getHeader("www-authenticate")).to.include("Basic");
+    expect(res.getBody().status).to.equal(401);
+  });
+}

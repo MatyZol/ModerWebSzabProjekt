@@ -1,0 +1,25 @@
+meta {
+  name: 02 - 403 Forbidden (player2 -> player1 erőforrása, RFC 9457)
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/v1/playthroughs/1
+  body: none
+  auth: basic
+}
+
+auth:basic {
+  username: {{player2User}}
+  password: {{player2Pass}}
+}
+
+tests {
+  test("403 Forbidden és RFC 9457 Problem Details", function() {
+    expect(res.getStatus()).to.equal(403);
+    expect(res.getHeader("content-type")).to.include("application/problem+json");
+    expect(res.getBody().status).to.equal(403);
+    expect(res.getBody().title).to.equal("Forbidden");
+  });
+}

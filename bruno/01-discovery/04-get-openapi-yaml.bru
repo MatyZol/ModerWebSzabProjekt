@@ -1,0 +1,18 @@
+meta {
+  name: 04 - GET OpenAPI YAML és Swagger CSP
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/v3/api-docs.yaml
+  body: none
+  auth: none
+}
+
+tests {
+  test("200 OK, OpenAPI YAML és megengedőbb Swagger CSP", function() {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getHeader("content-security-policy")).to.include("'unsafe-inline'");
+  });
+}

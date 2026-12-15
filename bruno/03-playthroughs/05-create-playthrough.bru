@@ -1,0 +1,45 @@
+meta {
+  name: 05 - POST Create Playthrough (201 + Location)
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/api/v1/playthroughs
+  body: json
+  auth: basic
+}
+
+auth:basic {
+  username: {{player1User}}
+  password: {{player1Pass}}
+}
+
+headers {
+  Content-Type: application/json
+  Accept: application/hal+json
+}
+
+body:json {
+  {
+    "gameId": 9,
+    "runTitle": "Bruno Demo Speedrun",
+    "status": "BACKLOG",
+    "difficulty": "Standard",
+    "notes": "Kezdeti jegyzet, amit a PATCH majd null-lal töröl."
+  }
+}
+
+script:post-response {
+  if (res.getStatus() === 201 && res.getBody().id) {
+    bru.setEnvVar("createdPlaythroughId", res.getBody().id);
+  }
+}
+
+tests {
+  test("201 Created, Location megvan, BACKLOG -> nincs vg:log-session link", function() {
+    expect(res.getStatus()).to.equal(201);
+    expect(res.getHeader("location")).to.include("/api/v1/playthroughs/");
+    expect(res.getBody()._links["vg:log-session"]).to.be.undefined;
+  });
+}

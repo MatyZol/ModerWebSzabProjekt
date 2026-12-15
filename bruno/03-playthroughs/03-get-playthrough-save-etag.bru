@@ -1,0 +1,36 @@
+meta {
+  name: 03 - GET Playthrough Item (ETag mentése és dinamikus link)
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/v1/playthroughs/1
+  body: none
+  auth: basic
+}
+
+auth:basic {
+  username: {{player1User}}
+  password: {{player1Pass}}
+}
+
+headers {
+  Accept: application/hal+json
+}
+
+script:post-response {
+  const etag = res.getHeader("etag");
+  if (etag) {
+    bru.setEnvVar("playthroughEtag", etag);
+  }
+}
+
+tests {
+  test("200 OK, ETag mentve, PLAYING -> van vg:log-session link", function() {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getHeader("etag")).to.be.a("string");
+    expect(res.getBody().status).to.equal("PLAYING");
+    expect(res.getBody()._links["vg:log-session"].href).to.include("/sessions");
+  });
+}

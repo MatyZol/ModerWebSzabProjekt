@@ -1,0 +1,40 @@
+meta {
+  name: 03 - POST Create Game (201 + Location)
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/v1/games
+  body: json
+  auth: basic
+}
+
+auth:basic {
+  username: {{player1User}}
+  password: {{player1Pass}}
+}
+
+headers {
+  Content-Type: application/json
+  Accept: application/hal+json
+}
+
+body:json {
+  {
+    "title": "Hades II",
+    "developer": "Supergiant Games",
+    "genre": "Roguelike",
+    "platform": "PC",
+    "releaseYear": 2025,
+    "estimatedHours": 35,
+    "description": "A Hades folytatása Melinoë alvilági hercegnő főszereplésével."
+  }
+}
+
+tests {
+  test("201 Created és Location fejléc", function() {
+    expect(res.getStatus()).to.equal(201);
+    expect(res.getHeader("location")).to.include("/api/v1/games/");
+  });
+}

@@ -1,0 +1,28 @@
+meta {
+  name: 04 - Feltételes GET (If-None-Match -> 304 Not Modified)
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/v1/playthroughs/1
+  body: none
+  auth: basic
+}
+
+auth:basic {
+  username: {{player1User}}
+  password: {{player1Pass}}
+}
+
+headers {
+  Accept: application/hal+json
+  If-None-Match: {{playthroughEtag}}
+}
+
+tests {
+  test("304 Not Modified üres törzzsel", function() {
+    expect(res.getStatus()).to.equal(304);
+    expect(res.getHeader("etag")).to.be.a("string");
+  });
+}

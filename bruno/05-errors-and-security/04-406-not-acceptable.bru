@@ -1,0 +1,23 @@
+meta {
+  name: 04 - 406 Not Acceptable (Accept application/xml, RFC 9457)
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/v1/games
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/xml
+}
+
+tests {
+  test("406 Not Acceptable és RFC 9457", function() {
+    expect(res.getStatus()).to.equal(406);
+    expect(res.getHeader("content-type")).to.include("application/problem+json");
+    expect(res.getBody().status).to.equal(406);
+  });
+}

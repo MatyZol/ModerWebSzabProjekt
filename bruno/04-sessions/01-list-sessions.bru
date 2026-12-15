@@ -1,0 +1,27 @@
+meta {
+  name: 01 - GET Play Sessions (player1 aktív menete)
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/v1/playthroughs/1/sessions
+  body: none
+  auth: basic
+}
+
+auth:basic {
+  username: {{player1User}}
+  password: {{player1Pass}}
+}
+
+headers {
+  Accept: application/hal+json
+}
+
+tests {
+  test("200 OK és up link a szülő végigjátszásra", function() {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getBody()._links.up.href).to.include("/api/v1/playthroughs/1");
+  });
+}

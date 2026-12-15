@@ -1,0 +1,29 @@
+meta {
+  name: 01 - GET Playthroughs (player1 saját listája)
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/v1/playthroughs
+  body: none
+  auth: basic
+}
+
+auth:basic {
+  username: {{player1User}}
+  password: {{player1Pass}}
+}
+
+headers {
+  Accept: application/hal+json
+}
+
+tests {
+  test("200 OK, private Cache-Control és csak player1 elemei", function() {
+    expect(res.getStatus()).to.equal(200);
+    expect(res.getHeader("cache-control")).to.include("private");
+    const items = res.getBody()._embedded["vg:playthroughs"];
+    expect(items.every(p => p.ownerUsername === "player1")).to.equal(true);
+  });
+}
